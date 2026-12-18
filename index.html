@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zlatnaspirala — Projects & Demos</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: #000000;
+      color: #e5e5e5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .app {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      background-color: #000000;
+    }
+
+    /* Left Side Panel */
+    .sidebar {
+      width: 300px;
+      min-width: 260px;
+      height: 100%;
+      background-color: #050505;
+      border-right: 1px solid #1f1f1f;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .brand {
+      padding-bottom: 12px;
+      border-bottom: 1px solid #1f1f1f;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: #888888;
+      margin-top: 4px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background-color: #0c0c0c;
+      border: 1px solid #222222;
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      color: #e5e5e5;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: #161616;
+      border-color: #3a3a3a;
+    }
+
+    .nav-btn.active {
+      background-color: #141414;
+      border-color: #ffffff;
+    }
+
+    .nav-btn .title {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .nav-btn .desc {
+      display: block;
+      font-size: 0.75rem;
+      line-height: 1.35;
+      color: #999999;
+    }
+
+    .sidebar-footer {
+      padding-top: 10px;
+      border-top: 1px solid #1f1f1f;
+      font-size: 0.72rem;
+      color: #666666;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sidebar-footer a {
+      color: #aaaaaa;
+      text-decoration: none;
+    }
+
+    .sidebar-footer a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Main Iframe Area */
+    .viewer {
+      flex: 1;
+      height: 100%;
+      background-color: #000000;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viewer-bar {
+      height: 34px;
+      background-color: #050505;
+      border-bottom: 1px solid #1f1f1f;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-size: 0.75rem;
+      color: #888888;
+    }
+
+    .viewer-url {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 75%;
+    }
+
+    .viewer-open {
+      color: #cccccc;
+      text-decoration: none;
+      border: 1px solid #2a2a2a;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: #0c0c0c;
+    }
+
+    .viewer-open:hover {
+      color: #ffffff;
+      border-color: #555555;
+    }
+
+    iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background-color: #000000;
+    }
+
+    /* Custom Scrollbar */
+    .sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .sidebar::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    .sidebar::-webkit-scrollbar-thumb {
+      background: #222222;
+      border-radius: 3px;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 720px) {
+      .app {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        height: 40%;
+        border-right: none;
+        border-bottom: 1px solid #1f1f1f;
+      }
+      .viewer {
+        height: 60%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>zlatnaspirala</h1>
+        <p>WebGPU, Game Engines & Open Source</p>
+      </div>
+
+      <nav class="nav-list" id="navList"></nav>
+
+      <div class="sidebar-footer">
+        <span>GitHub Pages</span>
+        <a href="https://github.com/zlatnaspirala" target="_blank" rel="noopener noreferrer">github.com/zlatnaspirala</a>
+      </div>
+    </aside>
+
+    <main class="viewer">
+      <div class="viewer-bar">
+        <span class="viewer-url" id="currentUrl">https://maximumroulette.com/apps/webgpu/examples.html?demo=6</span>
+        <a class="viewer-open" id="openExternal" href="https://maximumroulette.com/apps/webgpu/examples.html?demo=6" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
+      </div>
+      <iframe
+        id="contentFrame"
+        src="https://maximumroulette.com/apps/webgpu/examples.html?demo=6"
+        allow="fullscreen; accelerometer; gyroscope; autoplay"
+        loading="eager"
+      ></iframe>
+    </main>
+  </div>
+
+  <script>
+    // Add, edit, or remove links from your README.md right here
+    const links = [
+      {
+        title: "WebGPU Demo 6 (Default)",
+        description: "Live matrix-engine-wgpu showcase hosted on maximumroulette.com.",
+        url: "https://maximumroulette.com/apps/webgpu/examples.html?demo=6"
+      },
+      {
+        title: "maximumroulette.com",
+        description: "Live WebGPU demos, browser games, and interactive experiments.",
+        url: "https://maximumroulette.com/"
+      },
+      {
+        title: "matrix-engine-wgpu",
+        description: "Open-source mobile-browser-focused WebGPU 3D game engine with Web Worker physics.",
+        url: "https://github.com/zlatnaspirala/matrix-engine-wgpu"
+      },
+      {
+        title: "voodoo-rust",
+        description: "Apache-2.0 Rust game engine & egui editor with backend-agnostic RHI crates.",
+        url: "https://github.com/zlatnaspirala/voodoo-rust"
+      },
+      {
+        title: "bvh-loader",
+        description: "Open-source JavaScript library for loading BVH skeletal animations.",
+        url: "https://github.com/zlatnaspirala/bvh-loader"
+      },
+      {
+        title: "killer",
+        description: "JavaScript software project by zlatnaspirala.",
+        url: "https://github.com/zlatnaspirala/killer"
+      },
+      {
+        title: "sub",
+        description: "Repository by zlatnaspirala.",
+        url: "https://github.com/zlatnaspirala/sub"
+      }
+    ];
+
+    const navList = document.getElementById("navList");
+    const contentFrame = document.getElementById("contentFrame");
+    const currentUrl = document.getElementById("currentUrl");
+    const openExternal = document.getElementById("openExternal");
+
+    function loadLink(item, activeBtn) {
+      contentFrame.src = item.url;
+      currentUrl.textContent = item.url;
+      openExternal.href = item.url;
+
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+      if (activeBtn) activeBtn.classList.add("active");
+    }
+
+    links.forEach((item, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "nav-btn" + (index === 0 ? " active" : "");
+
+      const title = document.createElement("span");
+      title.className = "title";
+      title.textContent = item.title;
+
+      const desc = document.createElement("span");
+      desc.className = "desc";
+      desc.textContent = item.description;
+
+      btn.appendChild(title);
+      btn.appendChild(desc);
+
+      btn.addEventListener("click", () => loadLink(item, btn));
+      navList.appendChild(btn);
+    });
+  </script>
+</body>
+</html>
