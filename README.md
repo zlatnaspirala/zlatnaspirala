@@ -67,6 +67,12 @@ https://github.com/zlatnaspirala/visual-ts-game-engine
  https://depthfield.ai.studio/
 
 
+ - Sub Magic remote controlling of machine with pranks and funny features.
+
+ <img src="./images/sub-icon.jpg" width="128" height="128"/>
+ https://sub-node.ai.studio/
+
+
 
 Database used MongoDB
  - REST HTTP SERVER - HANDLING ACCOUNT SESSION
@@ -151,7 +157,7 @@ Filter Serbia : https://www.hackerrank.com/leaderboard?filter=Serbia&filter_on=c
 
 ### SUB - Multi remote desktop based only on node.js and web client
  - Buy full at https://goldenspiral.itch.io/sub
-   Service link: https://sub-co54.onrender.com/
+   Service link: https://sub-node.ai.studio/
 
 ### Ultimate Roulette 0.1 With real physics [only desktop browsers for now]
  - https://roulette.maximumroulette.com
