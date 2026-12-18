@@ -70,7 +70,10 @@ https://github.com/zlatnaspirala/visual-ts-game-engine
  - Sub Magic remote controlling of machine with pranks and funny features.
 
  <img src="./images/sub-icon.jpg" width="128" height="128"/>
+ 
  https://sub-node.ai.studio/
+ 
+
 
 
 
