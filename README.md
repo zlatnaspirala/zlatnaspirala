@@ -49,8 +49,24 @@ Demos: https://maximumroulette.com/apps/fohb
 2d canvas game engine based on Matter.js 2D physics engine for the web supported with backend node.js/mongoDB and visual GUI tool 2d map creator/python3.
 https://github.com/zlatnaspirala/visual-ts-game-engine
 
-- Safir (similar to reactjs but faster) Light virtual DOM. Tech: Based on ECMA6 programming paradigms builded on Template Literals, CustomEvents, Custom Tags.
-Alternative software - High Performance
+
+#### AI oriented projects
+
+ - Killer JS is powerfull graphics and networking mobile browsers strong support.
+ Probably more than 10 years old android will work.Can be pushed to 2011 with opengle1.1/webGL.
+
+ <img src="./images/killer-logo.png" width="128" height="128"/>
+
+ https://github.com/zlatnaspirala/killer
+ https://forestofhollow.ai.studio/
+
+
+ - Depthfield Real-time webcam 3D spatial scanner using optical flow visual odometry, depth reconstruction, and interactive Three.js point cloud, mesh, and voxel rendering.
+
+ https://github.com/zlatnaspirala/matrix-depth-field
+ https://depthfield.ai.studio/
+
+
 
 Database used MongoDB
  - REST HTTP SERVER - HANDLING ACCOUNT SESSION
